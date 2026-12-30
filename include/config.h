@@ -1,4 +1,5 @@
 #pragma once
+#include <Arduino.h>
 #include <EmotionLamp.h>
 
 // The feelings, in the order the button steps through them. Use the same list
@@ -12,20 +13,14 @@ static const Emotion EMOTIONS[] = {
     {"need a hug", 0xFF2060} // pink
 };
 
-#define BUTTON_PIN 0      // 0 = the BOOT button already on the board
-#define STATUS_LED_PIN 2  // on-board LED: ON while your partner's lamp is online
-
-// 1 = common RGB LED with 4 legs, 0 = WS2812 / NeoPixel
-#define LED_IS_4PIN_RGB 1
-
-// Used when LED_IS_4PIN_RGB is 1
-#define LED_R_PIN 25
-#define LED_G_PIN 26
-#define LED_B_PIN 27
-#define LED_COMMON_ANODE 0  // set to 1 if the long leg goes to 3.3 V
-
-// Used when LED_IS_4PIN_RGB is 0
-#define LED_DATA_PIN 25
+// Pins are different on each board.
+#if CONFIG_IDF_TARGET_ESP32C3
+#include "board_c3.h"
+#elif CONFIG_IDF_TARGET_ESP32
+#include "board_devkit.h"
+#else
+#error "Only the ESP32 DevKit and the ESP32-C3 are set up"
+#endif
 
 #define PING_MS 5000  // ping every 5 seconds
 

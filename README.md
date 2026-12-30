@@ -20,17 +20,20 @@ Two lamps for a couple or loved ones. Press the button to choose a feeling, and 
 - **Short press:** next feeling. It is sent 1.5 seconds after the last press.
 - **Hold 1 second:** both lamps off.
 - The feeling is kept in the AWS shadow, so a lamp that was off gets it when it reconnects.
-- Each lamp pings every 5 seconds. The on-board LED (GPIO 2) is on while the partner's lamp is online, and goes off after 3 missed pings.
+- Each lamp pings every 5 seconds. The on-board LED is on while the partner's lamp is online, and goes off after 3 missed pings.
 
-Change the feelings, colours and pins in `include/config.h`.
+Change the feelings and colours in `include/config.h`, and the pins in `include/board_devkit.h` or `include/board_c3.h`.
 
-## Wiring (same on both boards)
+## Wiring
 
-| Part | ESP32 pin |
-|---|---|
-| Button | none needed: uses the BOOT button (GPIO 0) |
-| RGB LED red, green, blue (220 Ω each) | GPIO 25, 26, 27 |
-| RGB LED long leg (common cathode) | GND |
+| Part | ESP32 DevKit | ESP32-C3 |
+|---|---|---|
+| Button (already on the board: BOOT) | GPIO 0 | GPIO 9 |
+| RGB LED red, through 220 Ω | GPIO 25 | GPIO 3 |
+| RGB LED green, through 220 Ω | GPIO 26 | GPIO 4 |
+| RGB LED blue, through 220 Ω | GPIO 27 | GPIO 5 |
+| RGB LED long leg (common cathode) | GND | GND |
+| "Partner online" LED (already on the board) | GPIO 2 | GPIO 8 |
 
 ## AWS setup
 
@@ -44,7 +47,7 @@ The lamps and the viewer can use the same certificate. Keep the private key priv
 ## Lamps
 
 1. Copy `include/secrets.example.h` to `include/secrets.h`. Fill in the Wi-Fi, endpoint, certificate and private key.
-2. Open the folder in VS Code with PlatformIO and upload to both boards. Change the Wi-Fi details first if the second lamp is in another home.
+2. Open the folder in VS Code with PlatformIO and upload **esp32_devkit** to the DevKit and **esp32_c3** to the C3 (under PROJECT TASKS). Change the Wi-Fi details first if the second lamp is in another home.
 3. In the serial monitor (115200) you should see `Connecting to AWS IoT... connected`.
 
 ## PC viewer

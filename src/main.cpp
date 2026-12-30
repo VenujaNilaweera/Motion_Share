@@ -1,6 +1,6 @@
 // Emotion_Share: two lamps that share a feeling. Press the button to choose an
 // emotion and both lamps glow in its colour.
-// Flash the same firmware to both boards.
+// Works on the ESP32 DevKit and the ESP32-C3; see platformio.ini.
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
@@ -124,8 +124,12 @@ void keepConnected() {
 
 void setup() {
   Serial.begin(115200);
+#if ARDUINO_USB_CDC_ON_BOOT
+  Serial.setTxTimeoutMs(0);  // do not wait when no PC is connected
+#endif
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(STATUS_LED_PIN, OUTPUT);
+  digitalWrite(STATUS_LED_PIN, !STATUS_LED_ON);
   showLamp();
 
   // The first MAC bytes are the same on every ESP32, so use the last four.
@@ -168,6 +172,6 @@ void loop() {
 
   // Offline after 3 missed pings.
   if (partnerSeen && now - partnerAt > 3 * PING_MS) partnerSeen = false;
-  digitalWrite(STATUS_LED_PIN, partnerSeen ? HIGH : LOW);
+  digitalWrite(STATUS_LED_PIN, partnerSeen ? STATUS_LED_ON : !STATUS_LED_ON);
   delay(5);
 }
