@@ -37,7 +37,7 @@ Change the feelings and colours in `include/config.h`, and the pins in `include/
 
 ## AWS setup
 
-1. **Policy:** AWS IoT > Security > Policies > Create policy > JSON. Paste `aws/policy.json` and replace `YOUR_REGION` (for example `ap-south-1`) and `YOUR_ACCOUNT_ID` (12 digits) on every line.
+1. **Policy:** AWS IoT > Security > Policies > Create policy. Allow Connect for client IDs `emotion-*`, and Publish, Receive and Subscribe for `emotion_share/*` and `$aws/things/emotion_share/shadow/*`. The policy file itself is not kept in Git.
 2. **Thing:** create one thing named exactly `emotion_share` with an **unnamed (classic) shadow**. Both lamps share it.
 3. **Certificate:** auto-generate one, attach the policy, make sure it is active, and download the certificate and private key.
 4. **Endpoint:** copy it from Connect > Domain configurations.

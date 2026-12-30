@@ -5,5 +5,10 @@ __pycache__/
 
 # Private: never upload these
 include/secrets.h
+/aws/
+*-private*
+*-certificate*
+*.key
+*.crt
 *.pem.key
 *.pem.crt
